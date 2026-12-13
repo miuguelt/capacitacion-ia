@@ -109,3 +109,21 @@ def test_readme_counts_match_canvas_data():
     images = len(list((BASE_DIR / "assets" / "images" / "canvas").glob("*.jpg")))
     assert f"{images} reconstrucciones" in readme, images
     assert not (BASE_DIR / "src").exists(), "El portal tiene una sola fuente: no deben volver las réplicas en src/"
+
+
+def test_contenido_actualizado_dia2_y_gobernanza():
+    """Evita que vuelvan afirmaciones desactualizadas y exige el marco legal vigente."""
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    gobernanza = (BASE_DIR / "materiales" / "dia4_agentes_integrador" / "guia_gobernanza_sesgos_corporativos.md").read_text(encoding="utf-8")
+    app = (BASE_DIR / "js" / "app.js").read_text(encoding="utf-8")
+    # La temperatura no mitiga el sesgo y no existe en la app de chat.
+    assert "fija temperatura baja" not in html
+    assert "no elimina el sesgo" in html and "no elimina el sesgo" in gobernanza
+    # Día 2: herramientas vigentes y contenido sintético responsable.
+    assert "la mayoría de IAs deforman el texto" not in html
+    assert "Veo 2" not in app and "Imagen 3" not in app
+    assert 'id="dia2-contenido-sintetico"' in html and "SynthID" in html
+    # Marco legal colombiano vigente.
+    for norma in ["Ley 1581 de 2012", "Ley 2502 de 2025", "CONPES 4144", "025 de 2026"]:
+        assert norma in html, norma
+        assert norma in gobernanza, norma

@@ -187,9 +187,9 @@
                     <td><strong>Día 2<br><small style="color:var(--color-primary);">Multimedia & Marca</small></strong></td>
                     <td>
                       <strong>Laboratorio Visual & Video</strong><br>
-                      • Ideogram AI: tipografía legible en español<br>
-                      • Consistencia de personajes y paletas<br>
-                      • Animación y video corto (Kling / Runway)
+                      • Imágenes con texto en español (Gemini o Ideogram)<br>
+                      • Edición por instrucciones y consistencia de estilo<br>
+                      • Video corto y contenido sintético responsable
                     </td>
                     <td>
                       <strong>Presentaciones & Locución IA</strong><br>
@@ -1385,7 +1385,7 @@ Notas tomadas por Julián:
             <span class="card-badge">Guion del Facilitador</span>
             <h4>Dinámica Energizante Post-Almuerzo (01:00 p.m.)</h4>
             <ul>
-              <li><strong>El juego del "Ojo Clínico":</strong> Proyecta 4 imágenes en la pantalla (2 fotos reales de laboratorios y 2 creadas con IA). Da 60 segundos a los equipos para encontrar manos con 6 dedos, reflejos incoherentes o tipografía distorsionada. Esto despierta la sala de inmediato.</li>
+              <li><strong>El juego del "Ojo Clínico":</strong> Proyecta 4 imágenes en la pantalla (2 fotos reales de laboratorios y 2 creadas con IA). Da 60 segundos a los equipos para decidir cuáles son reales. Los modelos actuales ya casi no fallan en manos o letras grandes: busquen texto pequeño con letras inventadas, sombras o reflejos incoherentes y logos deformes. Cierra con la lección: a simple vista ya no basta, hay que verificar la fuente.</li>
               <li><strong>Advertencia sobre cuotas:</strong> Recuerda a los participantes no gastar todos los créditos en prompts de prueba al azar; planear primero el prompt en texto antes de generar.</li>
             </ul>
           </div>
@@ -1396,11 +1396,13 @@ Notas tomadas por Julián:
                 <span class="session-time">Mañana · 07:00 a.m. a 12:00 m.</span>
               </div>
               <h3>Sesión 1: Generación Visual y Consistencia</h3>
-              <p>Uso de Ideogram AI para lograr texto legible dentro de las imágenes y técnicas de ancla de estilo para colecciones gráficas armónicas.</p>
+              <p>Generación y edición de imágenes con el modelo integrado en Gemini (familia Nano Banana) o con Ideogram, y técnicas de ancla de estilo para colecciones gráficas armónicas.</p>
               <ul class="topic-list">
-                <li>Por qué la mayoría de IAs deforman el texto y cómo Ideogram lo resuelve con comillas dobles.</li>
+                <li>Texto dentro de la imagen: escríbelo entre comillas dobles y revisa siempre tildes, eñes y cifras.</li>
+                <li>Edición por instrucciones: cambia un objeto, el fondo o la paleta sin generar la imagen de nuevo.</li>
                 <li>Parámetros de estilo: paleta de colores, iluminación difusa y composición 16:9.</li>
-                <li>Animación de imágenes fijas con generadores de video (Kling, Luma o Runway).</li>
+                <li>Animación de imágenes fijas con el generador de video de Gemini u otra herramienta autorizada por tu entidad (Runway, Kling).</li>
+                <li>Contenido sintético responsable: marca de agua SynthID, etiquetado y consentimiento para usar voces o rostros.</li>
               </ul>
             </div>
 
@@ -1423,7 +1425,7 @@ Notas tomadas por Julián:
             <h3>🎨 Prompts Modelo para Práctica de Generación Visual</h3>
             <div class="prompt-box">
               <div class="prompt-header">
-                <span>PROMPT PARA AFICHE CON TEXTO EN ESPAÑOL (IDEOGRAM)</span>
+                <span>PROMPT PARA AFICHE CON TEXTO EN ESPAÑOL (GEMINI O IDEOGRAM)</span>
                 <button type="button" class="copy-btn" data-copy-target="prompt-ideogram-box">Copiar Prompt</button>
               </div>
               <div class="prompt-content" id="prompt-ideogram-box">Un afiche minimalista y moderno para un aula de tecnología educativa. En la parte superior, texto en letras grandes y nítidas que dice "AULA DE INNOVACIÓN". En el centro, una ilustración vectorial limpia de un portátil abierto con hologramas de circuitos flotando suavemente. Paleta de colores: verde salvia (#2D5A4C), blanco marfil y detalles en bronce suave. Estilo ilustración editorial, limpio, sin saturación excesiva, fondo despejado, alta resolución.</div>
@@ -1433,7 +1435,7 @@ Notas tomadas por Julián:
           <!-- Visualizadores de Resultados Esperados: Día 2 -->
           <div class="expected-result-card open">
             <div class="expected-result-header">
-              <h4><span>🎨</span> Resultado Esperado Observable: Afiche Tipográfico en Ideogram AI</h4>
+              <h4><span>🎨</span> Resultado Esperado Observable: Afiche Tipográfico (Gemini o Ideogram)</h4>
               <span class="toggle-arrow">▼</span>
             </div>
             <div class="expected-result-body">
@@ -1444,7 +1446,7 @@ Notas tomadas por Julián:
                 <div class="comparison-col col-good">
                   <div class="col-title">✓ Resultado Observable Esperado</div>
                   <ul style="font-size:0.8rem; margin:0 0 0 1rem; padding:0;">
-                    <li><strong>Tipografía exacta en español:</strong> El texto <code>"AULA DE INNOVACIÓN"</code> aparece en la parte superior sin letras borrosas ni sustituciones de caracteres.</li>
+                    <li><strong>Tipografía exacta en español:</strong> El texto <code>"AULA DE INNOVACIÓN"</code> aparece en la parte superior con la tilde de «INNOVACIÓN», sin letras borrosas ni sustituciones de caracteres.</li>
                     <li><strong>Paleta de serenidad:</strong> Predominio del verde salvia (#2D5A4C) y blanco marfil, sin saturación chillona.</li>
                     <li><strong>Composición limpia:</strong> Espacio despejado para incrustar logos institucionales y proporción 16:9 o vertical.</li>
                   </ul>
@@ -1459,6 +1461,16 @@ Notas tomadas por Julián:
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="session-card" id="dia2-contenido-sintetico">
+            <h3>🔎 Contenido sintético responsable: verifica, etiqueta y pide permiso</h3>
+            <p>Las imágenes, voces y videos generados con IA ya son difíciles de distinguir a simple vista. Antes de publicar tu cápsula, cumple estas tres reglas:</p>
+            <ul class="topic-list">
+              <li><span><strong>Verifica:</strong> en Gemini puedes subir una imagen y preguntar si fue creada con IA de Google; la respuesta se basa en la marca de agua invisible SynthID. Si no aparece la marca, eso no prueba que la imagen sea real: busca la fuente original.</span></li>
+              <li><span><strong>Etiqueta:</strong> indica en la pieza o en su descripción qué partes se hicieron con IA (por ejemplo, «Imagen generada con IA» o «Voz sintética»).</span></li>
+              <li><span><strong>Pide permiso:</strong> no uses la voz, el rostro ni el nombre de una persona real sin su autorización por escrito. En Colombia, la Ley 2502 de 2025 agrava las penas por suplantar a alguien usando IA.</span></li>
+            </ul>
           </div>
 
           <div class="expected-result-card">
@@ -1723,7 +1735,7 @@ Notas tomadas por Julián:
               <div class="stat-box" style="text-align: left;">
                 <strong style="color: var(--color-primary); display:block; margin-bottom: 0.35rem;">4. Guardrails de Costo y Términos de API</strong>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">El cobro en APIs se tasa por tokens. Un bucle infinito en un script puede costar cientos de dólares. Configura techos de gasto duros (*Hard Limits*), alertas blandas y disyuntores (*circuit breakers*).</p>
-                <small style="color: var(--text-main); font-size: 0.78rem;"><strong>Privacidad de API:</strong> A diferencia del chat web gratuito, las APIs comerciales garantizan por contrato que <strong>no usan tus datos para reentrenar modelos públicos</strong>.</small>
+                <small style="color: var(--text-main); font-size: 0.78rem;"><strong>Privacidad de API:</strong> A diferencia de las cuentas personales o gratuitas, los términos comerciales de las APIs suelen excluir el uso de tus datos para entrenar modelos. <strong>Confírmalo en el contrato y en la política de retención de cada proveedor.</strong></small>
               </div>
             </div>
           </div>
@@ -2040,12 +2052,12 @@ Requisitos:
               <div class="stat-box" style="text-align: left;">
                 <strong style="color: var(--color-instructor); display:block; margin-bottom: 0.35rem;">1. Auditoría de Sesgos Algorítmicos</strong>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Los modelos replican asimetrías de datos anglosajones e históricos. Pueden discriminar en selección de hojas de vida, triaje de PQRS o evaluación formativa.</p>
-                <small style="color: var(--text-main); font-size: 0.78rem;"><strong>Protocolo de mitigación:</strong> Aplica pruebas a ciegas variando solo nombres o regiones, fija temperatura baja (0.0 a 0.2) y exige revisión humana obligatoria (<em>Human-in-the-loop</em>).</small>
+                <small style="color: var(--text-main); font-size: 0.78rem;"><strong>Protocolo de mitigación:</strong> Aplica pruebas a ciegas variando solo nombres o regiones, compara con casos de referencia revisados por personas y exige revisión humana obligatoria (<em>Human-in-the-loop</em>). Bajar la temperatura (solo posible por API) hace las respuestas más repetibles, pero no elimina el sesgo.</small>
               </div>
               <div class="stat-box" style="text-align: left;">
                 <strong style="color: var(--color-instructor); display:block; margin-bottom: 0.35rem;">2. Privacidad de Datos y Ley 1581</strong>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Bajo la Ley 1581 de 2012 y el principio de finalidad, datos médicos, calificaciones, identidades y contraseñas jamás deben remitirse a chats web públicos que reentrenan modelos.</p>
-                <small style="color: var(--text-main); font-size: 0.78rem;"><strong>Gobernanza AUP:</strong> Clasifica datos (público, interno, confidencial, sensible), anonimiza identificadores antes del prompt y exige contratos Enterprise con retención cero.</small>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Bajo la Ley 1581 de 2012 y el principio de finalidad, datos médicos, calificaciones, identidades y contraseñas jamás deben pegarse en cuentas personales o gratuitas de IA, que según su configuración pueden guardar las conversaciones y usarlas para mejorar los modelos.</p>
+                <small style="color: var(--text-main); font-size: 0.78rem;"><strong>Gobernanza AUP:</strong> Clasifica datos (público, interno, confidencial, sensible), anonimiza identificadores antes del prompt y usa solo cuentas institucionales cuyo contrato excluya el entrenamiento con tus datos.</small>
               </div>
               <div class="stat-box" style="text-align: left;">
                 <strong style="color: var(--color-instructor); display:block; margin-bottom: 0.35rem;">3. Dilemas Éticos y Sycophancy</strong>
@@ -2056,6 +2068,11 @@ Requisitos:
                 <strong style="color: var(--color-instructor); display:block; margin-bottom: 0.35rem;">4. El Futuro del Desarrollo de Software</strong>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">El valor del desarrollador no está en mecanografiar sintaxis repetitiva (*boilerplate*), sino en formular problemas con rigor, diseñar arquitecturas robustas y auditar la seguridad.</p>
                 <small style="color: var(--text-main); font-size: 0.78rem;"><strong>Habilidad central:</strong> Pensamiento crítico para detectar dependencias inventadas (*package hallucination*), diseñar pruebas automatizadas y supervisar agentes con guardrails.</small>
+              </div>
+              <div class="stat-box" style="text-align: left;" id="dia4-marco-legal">
+                <strong style="color: var(--color-instructor); display:block; margin-bottom: 0.35rem;">5. Marco legal de la IA en Colombia (revisado en diciembre de 2026)</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Colombia aún no tiene una ley general de IA. Hoy rigen: la <strong>Ley 1581 de 2012</strong> (datos personales, vigilada por la SIC), la <strong>Ley 23 de 1982</strong> (derecho de autor) y la <strong>Ley 2502 de 2025</strong>, que agrava las penas por suplantar a alguien usando IA. El <strong>CONPES 4144 de 2025</strong> fija la Política Nacional de IA: orienta a las entidades públicas, pero no es una ley.</p>
+                <small style="color: var(--text-main); font-size: 0.78rem;"><strong>En trámite:</strong> el proyecto de ley 025 de 2026 (Cámara) propone clasificar los sistemas de IA por nivel de riesgo, como el reglamento europeo. Antes de cada cohorte, revisa su estado en el sitio del Congreso.</small>
               </div>
             </div>
           </div>

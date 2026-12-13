@@ -33,7 +33,8 @@ Los modelos de lenguaje no poseen prejuicios biológicos propios, pero replican,
 ### 2.2 Metodología de Detección y Auditoría de Sesgos
 Para certificar que un sistema asistido por IA es equitativo, los equipos deben ejecutar protocolos formales de auditoría:
 * **Pruebas a Ciegas (*Blind Testing*):** Someter la misma evidencia, solicitud o perfil al modelo variando exclusivamente atributos protegidos (nombre, género, edad, municipio o región). Si la calificación, tono o conclusión cambia, existe sesgo algorítmico activo.
-* **Control de Variabilidad (Temperatura Determinista):** Fijar valores bajos de temperatura (0.0 a 0.2) en tareas evaluativas, clasificatorias o jurídicas, garantizando reproducibilidad y reduciendo la dispersión estocástica.
+* **Casos de Referencia:** Comparar las respuestas del modelo con un conjunto de casos ya resueltos y revisados por personas. Si el modelo se aparta de forma sistemática en un grupo, hay sesgo.
+* **Control de Variabilidad (solo por API):** Bajar la temperatura (0.0 a 0.2) hace las respuestas más repetibles y facilita comparar, pero **no elimina el sesgo**: un modelo sesgado responde con el mismo sesgo de forma más constante. En la app de chat y en los Gems este ajuste no está disponible.
 * **Supervisión Humana Obligatoria (*Human-in-the-Loop*):** Ningún resultado generado por IA puede traducirse en una sanción, pérdida de derechos, descalificación o acto administrativo sin la firma y revisión crítica de un funcionario responsable. La IA asesora; el humano decide y asume la responsabilidad.
 
 ---
@@ -87,3 +88,17 @@ La competencia técnica más demandada ya no consiste en memorizar sintaxis o pa
 1. **Identificar Supuestos Ocultos:** Reconocer cuándo la solución propuesta por la IA asume condiciones ideales que fallan en el entorno real de producción.
 2. **Validación Mediante Pruebas Automatizadas:** Implementar suites de pruebas con cobertura estricta del 100 % de funciones, asegurando que cada componente cumpla su contrato antes de salir a producción.
 3. **Supervisión de Flujos Agénticos:** En sistemas donde agentes autónomos ejecutan comandos en terminal o interactúan con bases de datos, el profesional actúa como el garante de las barandas de seguridad (*guardrails*), auditando permisos, bitácoras de eventos y límites de ejecución.
+
+---
+
+## Anexo: Marco Legal de la IA en Colombia (revisado en diciembre de 2026)
+
+| Norma | Qué regula | Estado |
+|---|---|---|
+| Ley 1581 de 2012 | Protección de datos personales; aplica a todo uso de IA con datos de personas. La vigila la Superintendencia de Industria y Comercio (SIC). | Vigente |
+| Ley 23 de 1982 | Derecho de autor: solo hay protección donde hay creación humana original. | Vigente |
+| Ley 2502 de 2025 | Agrava las penas por suplantar a una persona usando IA. | Vigente |
+| CONPES 4144 de 2025 | Política Nacional de Inteligencia Artificial: orienta a las entidades públicas. No es una ley. | Vigente |
+| Proyecto de ley 025 de 2026 (Cámara) | Marco general de IA con clasificación por nivel de riesgo, inspirado en el reglamento europeo. | En trámite |
+
+Colombia aún no tiene una ley general de IA. Antes de cada cohorte, revisa el estado de los proyectos en el sitio del Congreso.

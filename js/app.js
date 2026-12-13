@@ -1996,8 +1996,8 @@ function initCommandPalette() {
       category: "Navegación",
       icon: "🎬",
       title: "Ir a Día 2: Multimedia & Video Generativo",
-      desc: "Imagen 3, Veo 2, Storyboards, guiones técnicos y derechos de autor.",
-      keywords: ["dia 2", "multimedia", "video", "imagen3", "veo2", "storyboard"],
+      desc: "Imágenes y video con IA, consistencia visual, cápsula multimedia y contenido sintético responsable.",
+      keywords: ["dia 2", "multimedia", "video", "imagen", "nano banana", "synthid", "storyboard"],
       action: () => window.switchPage && window.switchPage("dia-2")
     },
     {

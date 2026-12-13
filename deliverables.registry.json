@@ -30,7 +30,7 @@
       "criterion": "Genera activos visuales con tipografía legible, conserva la paleta de estilo y sincroniza diapositivas con locución IA.",
       "instrument": "Rúbrica de coherencia gráfica y narrativa digital",
       "checklist": [
-        "Las imágenes generadas en Ideogram contienen textos legibles en español.",
+        "Las imágenes generadas en Gemini o Ideogram contienen textos legibles en español, con tildes y eñes correctas.",
         "Se mantiene la misma paleta de color y estilo visual en las 3 imágenes de la serie.",
         "La presentación interactiva en Gamma está acompañada de locución sintética.",
         "Convierte un documento en un guion de 5 diapositivas con notas del orador y datos marcados con [Verificar]."

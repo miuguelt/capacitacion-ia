@@ -27,7 +27,7 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
 | F2 | Modo 12: Gem Studio para Canvas en posibilidades | Definición canónica de `gem-studio` en `canvas-possibilities.js` con prompt CRTT+L, System Prompt socrático, consola de prueba interactiva y criterios | M1 | ORIGINAL_REQUEST §R2 |
 | F3 | Ejercicios 11.A y 11.B en canvas-exercises | `mm-a-boceto-formulario` y `mm-b-pizarra-flujograma` con prompts CRTT+L, datos embebidos y generadores SVG | M1 | ORIGINAL_REQUEST §R2 |
 | F4 | Ejercicios 12.A y 12.B en canvas-exercises | `gem-a-tutor-socratico` y `gem-b-auditor-rubricas` con prompts CRTT+L, datos embebidos y generadores SVG | M1 | ORIGINAL_REQUEST §R2 |
-| F5 | Erradicación de funciones no nativas en ejercicios | Reemplazar "Crear → Infografía", "Crear → Cuestionario" y "Crear → Resumen en audio" en ejercicios doc-a, doc-b, rubric-b y report-a por acciones nativas de Gemini Canvas | M1 | ORIGINAL_REQUEST §R4 |
+| F5 | ~~Erradicación de funciones no nativas en ejercicios~~ (revertido: «Crear → …» es oficial) | Reemplazar "Crear → Infografía", "Crear → Cuestionario" y "Crear → Resumen en audio" en ejercicios doc-a, doc-b, rubric-b y report-a por acciones nativas de Gemini Canvas | M1 | ORIGINAL_REQUEST §R4 |
 | F6 | Generación de activo gráfico Modo 12 | Imagen `canvas_gem_studio.jpg` (> 50 KB) en `assets/images/canvas/` y espejo en `src/` | M1 | ORIGINAL_REQUEST §R2 |
 | F7 | Sincronización de dataset banco_prompts_canvas.json | Exportar las 12 posibilidades y 24 ejercicios mediante `scripts/export_canvas_possibilities.cjs` | M1 | ORIGINAL_REQUEST §R2 |
 | F8 | ~~Sincronización de réplicas en src/~~ | Retirado: el portal tiene una sola fuente en la raíz; las réplicas en `src/` se eliminaron | M1 | — |
@@ -36,7 +36,7 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
 | F11 | Estilos responsivos y accesibilidad CSS | Adaptación de la botonera de 12 modos y tarjetas del Modo Split en `css/styles.css` y `src/css/styles.css` | M2 | ORIGINAL_REQUEST §R3, §R5 |
 | F12 | Conservación de módulos inferiores de index.html | Preservar `#multimodal-simulator-module` y `#gem-studio-module` para cumplir invariantes de Pytest | M2 | tests/test_canvas_module.py |
 | F13 | Actualización de suites de prueba Node.js | Ajustar MODES a 12 y ejercicios a 24 en `canvas-possibilities.test.cjs` y `canvas-exercises.test.cjs` manteniendo 100 % cobertura | M3 | ORIGINAL_REQUEST §R2, §R5 |
-| F14 | Compuerta negativa anti-funciones experimentales | Incorporar en `canvas-exercises.test.cjs` validación negativa estricta que prohíba "Infografía" y "Resumen en audio" | M3 | ORIGINAL_REQUEST §R4 |
+| F14 | ~~Compuerta negativa anti-funciones experimentales~~ (revertido) | Incorporar en `canvas-exercises.test.cjs` validación negativa estricta que prohíba "Infografía" y "Resumen en audio" | M3 | ORIGINAL_REQUEST §R4 |
 | F15 | Actualización de suites de prueba Pytest | Ajustar MODES (12) y conteos en `test_canvas_exercises.py` y `test_canvas_module.py`, añadiendo prueba del Modo Split | M3 | ORIGINAL_REQUEST §R3, §R5 |
 | F16 | Verificación final y auditoría forense | Comprobación integral de ejecución sin errores (`pytest` 100%, `node:test` 100%), es-CO, cero extranjerismos prohibidos, coherencia matemática | M4 | ORIGINAL_REQUEST §R5 |
 
@@ -82,7 +82,7 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
   - `promptParts.data.trim().length >= 150`
   - `steps.length >= 4`
   - `expected.length >= 4`
-  - Cero menciones de `"Infografía"`, `"Resumen en audio"` o `"Crear →"`.
+  - Puede usar las funciones oficiales «Crear →» de Canvas (Página web, Infografía, Cuestionario, Resumen en audio, Tarjetas de estudio), documentadas en la ayuda de Google.
   - Usar siempre el término canónico `"Portafolio de Evidencias"`.
 
 ### 3. Modo Split de 2 Salidas en `index.html` ↔ `tests/test_canvas_module.py`

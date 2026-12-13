@@ -85,7 +85,7 @@ Comprender la diferencia jurídica entre usar el chat web gratuito y la API come
 
 | Criterio | Chat Web Gratuito de Consumo | API Comercial Empresarial |
 |---|---|---|
-| **Uso de Datos para Entrenamiento** | Los prompts y conversaciones pueden ser utilizados por el proveedor para reentrenar futuros modelos públicos. | **Cero reentrenamiento.** Los términos de servicio comercial garantizan por contrato que los datos y prompts no entrenan modelos base. |
+| **Uso de Datos para Entrenamiento** | Los prompts y conversaciones pueden ser utilizados por el proveedor para reentrenar futuros modelos públicos. | **Por lo general, cero reentrenamiento.** Los términos comerciales suelen excluir el uso de datos y prompts para entrenar modelos base; confírmalo en el contrato vigente y en la política de retención del proveedor. |
 | **Revisión Humana por Terceros** | Empleados o contratistas del proveedor pueden leer fragmentos para calibrar el servicio. | Excluida por contrato, salvo investigación explícita de abuso reportado bajo salvaguardas legales. |
 | **Garantía de Servicio (SLA)** | Sin compromiso de disponibilidad ni tiempo de respuesta garantizado. | Acuerdos de Nivel de Servicio formales con compromisos de tiempo de actividad (99.9 %+). |
 | **Residencia y Cifrado de Datos** | Servidores genéricos globales sin control de soberanía. | Cifrado en tránsito (TLS 1.3) y en reposo (AES-256), con opción de seleccionar la región geográfica de procesamiento. |

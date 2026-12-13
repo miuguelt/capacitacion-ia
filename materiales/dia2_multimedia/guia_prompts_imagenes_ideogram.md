@@ -4,9 +4,13 @@ En esta jornada los participantes aprenderán a producir piezas visuales de nive
 
 ---
 
-## 1. Reglas de Oro para Texto en Imágenes (Ideogram AI)
+## 1. Reglas de Oro para Texto en Imágenes (Gemini o Ideogram)
 
-En plataformas como Ideogram, las palabras que deben aparecer escritas en la imagen deben encerrarse estrictamente entre **comillas dobles**.
+Los modelos actuales, como el generador de imágenes integrado en Gemini (familia Nano Banana) o Ideogram, ya escriben texto legible. Para obtenerlo a la primera:
+
+* Escribe entre **comillas dobles** las palabras que deben aparecer en la imagen.
+* Revisa siempre tildes, eñes, cifras y textos pequeños: ahí siguen apareciendo errores.
+* Si algo falla, no generes todo de nuevo: pide la corrección puntual («Cambia solo el título por "AULA DE INNOVACIÓN"»).
 
 ### Posibilidad 1: Cartel de Laboratorio Tecnológico con Texto Nítido en Español
 * **Prompt Maestro:**
@@ -35,7 +39,7 @@ Para que una serie de diapositivas o una historieta mantenga la misma identidad:
 
 ---
 
-## 3. Prompts para Animación y Video Corto (Kling / Luma / Runway)
+## 3. Prompts para Animación y Video Corto (Gemini u otra herramienta autorizada: Runway, Kling)
 
 Al animar una imagen estática previamente generada:
 
@@ -44,3 +48,13 @@ Al animar una imagen estática previamente generada:
 Cámara en movimiento lento de acercamiento (slow zoom in). La pantalla del computador portátil se ilumina suavemente con pulsos de luz cálida. Los elementos holográficos rotan con un movimiento fluido de 360 grados. Ambiente sereno, cinematográfico, velocidad suave y constante.
 ```
 * **Resultado Esperado en Video:** Clip de 4 a 5 segundos con movimiento de cámara suave (sin saltos bruscos), deformaciones faciales nulas y transiciones limpias.
+
+---
+
+## 4. Contenido Sintético Responsable
+
+Antes de publicar cualquier pieza hecha con IA:
+
+1. **Verifica:** en Gemini puedes subir una imagen y preguntar si fue creada con IA de Google; la respuesta se basa en la marca de agua invisible SynthID. Si no aparece la marca, eso no prueba que la imagen sea real: busca la fuente original.
+2. **Etiqueta:** indica qué partes se hicieron con IA («Imagen generada con IA», «Voz sintética»).
+3. **Pide permiso:** no uses la voz, el rostro ni el nombre de una persona real sin su autorización por escrito. En Colombia, la Ley 2502 de 2025 agrava las penas por suplantar a alguien usando IA.
