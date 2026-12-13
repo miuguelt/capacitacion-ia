@@ -275,6 +275,8 @@
           <h2>Día 1 · Modelos de Lenguaje, Prompting Profesional y Análisis Documental</h2>
           <p class="hero-desc">Entiende cómo generan respuestas los modelos de lenguaje, escribe prompts con un método y analiza documentos extensos verificando cada dato.</p>
 
+          <div class="session-card learning-objectives" data-learning-objectives="1"></div>
+
           <div class="instructor-guide-card">
             <span class="card-badge">Notas para el Facilitador</span>
             <h4>Preguntas Detonantes para Romper el Hielo (07:00 a.m.)</h4>
@@ -326,27 +328,33 @@
           <!-- Constructor Interactivo CRTT+L -->
           <div class="tool-container">
             <h3>🛠️ Constructor Interactivo de Prompts CRTT+L</h3>
-            <p>Completa cada parte del método CRTT+L y copia el prompt que se arma abajo.</p>
+            <p>Completa cada parte del método CRTT+L en su orden (Contexto, Rol, Tarea, Tono y Límites) y copia el prompt que se arma abajo. Es el mismo orden de los prompts de los ejercicios de Canvas.</p>
             <form id="prompt-builder-form" onsubmit="event.preventDefault();">
               <div class="form-group">
-                <label for="p-rol">1. Rol (¿Quién debe ser la IA?)</label>
+                <label for="p-contexto">1. Contexto (¿Cuál es la situación y para quién es el resultado?)</label>
+                <textarea id="p-contexto" rows="2">Tengo las notas desordenadas de una reunión de centro de formación. Hay decisiones en firme, tareas con fechas y puntos que quedaron pendientes de discusión. El acta la leerá todo el equipo.</textarea>
+              </div>
+              <div class="form-group">
+                <label for="p-rol">2. Rol (¿Qué experto debe ser la IA?)</label>
                 <input type="text" id="p-rol" value="secretario técnico y relator de comités académicos">
               </div>
               <div class="form-group">
-                <label for="p-contexto">2. Contexto (¿Cuál es la situación y los antecedentes?)</label>
-                <textarea id="p-contexto" rows="2">Tengo las notas desordenadas de una reunión de centro de formación. Hay decisiones en firme, tareas con fechas y puntos que quedaron pendientes de discusión.</textarea>
-              </div>
-              <div class="form-group">
-                <label for="p-instruccion">3. Tarea / Instrucción (¿Qué producto concreto debe entregar?)</label>
+                <label for="p-instruccion">3. Tarea (¿Qué producto concreto debe entregar?)</label>
                 <textarea id="p-instruccion" rows="2">Extrae: 1) Resumen de 3 oraciones, 2) Tabla de compromisos con responsable y fecha, 3) Lista de temas aplazados.</textarea>
               </div>
               <div class="form-group">
-                <label for="p-restricciones">4. Límites / Restricciones (¿Qué está prohibido para evitar alucinaciones?)</label>
-                <input type="text" id="p-restricciones" value="No inventes datos. Si no hay fecha límite, escribe '[Pendiente]'. Excluye comentarios informales.">
+                <label for="p-formato">Entrega (parte de la Tarea: ¿en qué formato?)</label>
+                <input type="text" id="p-formato" value="Tabla Markdown de 4 columnas (ID, Tarea, Responsable, Fecha) y lista de viñetas para pendientes.">
               </div>
               <div class="form-group">
-                <label for="p-formato">5. Tono y Formato de Salida (¿Cómo debe presentar el resultado?)</label>
-                <input type="text" id="p-formato" value="Tabla Markdown de 4 columnas (ID, Tarea, Responsable, Fecha) y lista de viñetas para pendientes.">
+                <label for="p-tono">4. Tono (¿Cómo debe sonar?)</label>
+                <input type="text" id="p-tono" value="Formal y claro, en español de Colombia.">
+              </div>
+              <div class="form-group">
+                <label for="p-restricciones">5. Límites (¿Qué está prohibido? Uno por línea)</label>
+                <textarea id="p-restricciones" rows="3">No inventes datos.
+Si no hay fecha límite, escribe «[pendiente]».
+Excluye comentarios informales.</textarea>
               </div>
             </form>
 
@@ -360,11 +368,11 @@
                 <div class="health-progress-fill" id="prompt-health-fill" style="width: 100%;"></div>
               </div>
               <div class="health-indicators-row" id="prompt-health-indicators">
-                <span class="pill-req active" id="req-r" title="Rol profesional asignado">✓ Rol</span>
                 <span class="pill-req active" id="req-c" title="Contexto y antecedentes definidos">✓ Contexto</span>
-                <span class="pill-req active" id="req-i" title="Tarea estructurada y producto concreto">✓ Tarea</span>
+                <span class="pill-req active" id="req-r" title="Rol experto asignado">✓ Rol</span>
+                <span class="pill-req active" id="req-i" title="Tarea con producto concreto">✓ Tarea</span>
+                <span class="pill-req active" id="req-t" title="Tono definido">✓ Tono</span>
                 <span class="pill-req active" id="req-res" title="Límites contra alucinaciones">✓ Límites</span>
-                <span class="pill-req active" id="req-f" title="Tono y formato de salida">✓ Tono / Formato</span>
               </div>
               <p class="health-tip" id="prompt-health-tip">✓ Los cinco pilares del método CRTT+L están cubiertos. El modelo tendrá directrices inequívocas.</p>
             </div>
@@ -464,6 +472,7 @@ Notas tomadas por Julián:
 
           <!-- Estación de productividad renderizada por js/productivity-module.js -->
           <div class="prod-station-slot" data-prod-day="dia-1"></div>
+          <div class="tool-container learning-quiz" data-learning-quiz="1"></div>
         </section>
 
         <!-- ==========================================
@@ -517,6 +526,8 @@ Notas tomadas por Julián:
             </details>
           </details>
           </section>
+
+          <div class="tool-container canvas-essential-route" id="canvas-essential-route"></div>
 
           <!-- BARRA FIJA DEL RECORRIDO: dice siempre en qué simulador y en qué paso vas; cualquier simulador se abre en el orden que el aprendiz quiera -->
           <div class="canvas-journey-bar" id="canvas-journey-bar" role="region" aria-label="Recorrido de Gemini Canvas: simulador y paso actual">
@@ -1381,6 +1392,8 @@ Notas tomadas por Julián:
           <h2>Día 2 · Laboratorio Multimedia, Consistencia Visual y Video</h2>
           <p class="hero-desc">Pasa del texto a la imagen y al video. Genera piezas gráficas con tipografía nítida en español, diseña presentaciones interactivas en minutos y sintetiza voces profesionales.</p>
 
+          <div class="session-card learning-objectives" data-learning-objectives="2"></div>
+
           <div class="instructor-guide-card">
             <span class="card-badge">Guion del Facilitador</span>
             <h4>Dinámica Energizante Post-Almuerzo (01:00 p.m.)</h4>
@@ -1498,6 +1511,7 @@ Notas tomadas por Julián:
 
           <!-- Estación de productividad renderizada por js/productivity-module.js -->
           <div class="prod-station-slot" data-prod-day="dia-2"></div>
+          <div class="tool-container learning-quiz" data-learning-quiz="2"></div>
         </section>
 
         <!-- ==========================================
@@ -1528,6 +1542,8 @@ Notas tomadas por Julián:
             </div>
           </div>
 
+          <div class="session-card learning-objectives" data-learning-objectives="3"></div>
+
           <div class="instructor-guide-card">
             <span class="card-badge">Notas para el Facilitador</span>
             <h4>Desmitificando el Código y la Propiedad Intelectual (07:00 a.m. y 03:00 p.m.)</h4>
@@ -1549,6 +1565,7 @@ Notas tomadas por Julián:
                 <li>Script guiado de diagnóstico: CPU, RAM, almacenamiento y cuellos de botella en salas de cómputo.</li>
                 <li>Reto de clasificación masiva: ordenar por tipo, evitar sobrescrituras y generar un reporte HTML.</li>
                 <li>Agent Skills: empaquetar un procedimiento repetible en una carpeta con SKILL.md.</li>
+                <li>Inyección de instrucciones: por qué el agente debe tratar el texto de archivos, páginas y correos como datos, no como órdenes.</li>
               </ul>
             </div>
 
@@ -1988,6 +2005,7 @@ Requisitos:
 
           <!-- Estación de productividad renderizada por js/productivity-module.js -->
           <div class="prod-station-slot" data-prod-day="dia-3"></div>
+          <div class="tool-container learning-quiz" data-learning-quiz="3"></div>
         </section>
 
         <!-- ==========================================
@@ -1996,6 +2014,8 @@ Requisitos:
         <section class="page-view" id="dia-4">
           <h2>Día 4 · Dilemas Éticos, Gobernanza, Asistentes a Medida y Demo Day</h2>
           <p class="hero-desc">Analiza los sesgos algorítmicos y la privacidad de datos corporativos, configura tu propio tutor socrático con instrucciones de sistema delimitadas y sustenta tu solución en vivo ante tus compañeros.</p>
+
+          <div class="session-card learning-objectives" data-learning-objectives="4"></div>
 
           <div class="instructor-guide-card">
             <span class="card-badge">Guion del Facilitador</span>
@@ -2226,6 +2246,7 @@ Requisitos:
               </table>
             </div>
           </div>
+          <div class="tool-container learning-quiz" data-learning-quiz="4"></div>
         </section>
 
         <!-- ==========================================
@@ -2234,6 +2255,14 @@ Requisitos:
         <section class="page-view" id="materiales">
           <h2>📦 Banco de Materiales, Scripts y Plantillas de Práctica</h2>
           <p class="hero-desc">Todos los archivos e insumos preparados para desarrollar los talleres prácticos de la semana sin perder tiempo buscando datos.</p>
+
+          <div class="tool-container learning-glossary" id="learning-glossary">
+            <h3>📖 Glosario del curso</h3>
+            <p>Busca cualquier término técnico que aparezca en la capacitación. Cada uno indica el día en que se trabaja.</p>
+            <label for="learning-glossary-search" class="learning-glossary-label">Buscar término</label>
+            <input type="search" id="learning-glossary-search" placeholder="Ejemplo: alucinación, token, BFF">
+            <div id="learning-glossary-results" aria-live="polite"></div>
+          </div>
 
           <div class="material-grid">
             <!-- Nuevos Recursos de Gemini Canvas -->
@@ -2430,6 +2459,7 @@ Requisitos:
   <script src="js/productivity-module.js"></script>
   <script src="js/skills-module.js"></script>
   <script src="js/projects-hub.js"></script>
+  <script src="js/learning-module.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

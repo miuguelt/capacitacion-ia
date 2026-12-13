@@ -5873,3 +5873,171 @@ details.canvas-mode-lab > .tool-container {
     scroll-margin-top: 9rem;
   }
 }
+
+/* ==========================================
+   Aprendizaje: objetivos, preguntas de cierre, glosario y ruta esencial
+   ========================================== */
+.learning-objectives {
+  border-left: 4px solid var(--color-primary);
+  margin-bottom: 1.5rem;
+}
+
+.learning-objectives-list {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.learning-objectives-list li {
+  padding: 0.2rem 0;
+}
+
+.learning-evidence {
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+.learning-quiz-question {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.85rem;
+}
+
+.learning-quiz-question legend {
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0 0.35rem;
+}
+
+.learning-quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+
+.learning-quiz-option input {
+  margin-top: 0.2rem;
+}
+
+.learning-quiz-feedback {
+  font-size: 0.84rem;
+  text-align: left;
+  margin: 0.4rem 0 0;
+}
+
+.learning-quiz-feedback:empty {
+  display: none;
+}
+
+.learning-quiz-feedback.is-correct {
+  color: var(--color-primary);
+}
+
+.learning-quiz-feedback.is-wrong {
+  color: #b91c1c;
+}
+
+.learning-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.learning-quiz-score {
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+.learning-glossary-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+#learning-glossary-search {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.learning-glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.learning-glossary-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+}
+
+.learning-glossary-item dt {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.learning-glossary-item dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.learning-glossary-day {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  margin-left: 0.25rem;
+}
+
+.canvas-essential-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.canvas-essential-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  cursor: pointer;
+  font: inherit;
+}
+
+.canvas-essential-btn:hover,
+.canvas-essential-btn:focus-visible {
+  background: var(--color-primary-subtle);
+}
+
+.canvas-essential-btn strong {
+  font-size: 0.88rem;
+}
+
+.canvas-essential-btn span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

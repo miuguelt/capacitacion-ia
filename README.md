@@ -44,7 +44,9 @@ La aplicación es una SPA moderna, accesible y ligera construida sin dependencia
   * **Simulador de Visión Multimodal:** Conversión en directo de bocetos dibujados a mano (cuaderno o tablero) en aplicaciones web funcionales con validación reactiva o flujogramas.
   * **Barra de Calibración Reactiva de Canvas:** Control de longitud de 5 niveles, ajuste de tono (formal, directo, académico, persuasivo) y calibración de audiencia (técnica vs ejecutiva).
 * **Visualizadores de Resultados Esperados en Todos los Días:** Tarjetas interactivas con comparativas lado a lado entre el "Estándar de Oro" profesional y el "Antipatrón Deficiente", permitiendo que el aprendiz evalúe de inmediato la calidad de sus resultados.
-* **Constructor Interactivo de Prompts CRTT+L:** Herramienta en vivo donde el usuario redacta Contexto, Rol, Tarea, Tono y Límites para generar un prompt profesional listo para copiar.
+* **Constructor Interactivo de Prompts CRTT+L:** Herramienta en vivo donde el usuario redacta Contexto, Rol, Tarea, Tono y Límites, en el mismo orden que los prompts de los ejercicios de Canvas, para generar un prompt listo para copiar.
+* **Aprendizaje verificable:** Cada día abre con 4 objetivos medibles y su evidencia, y cierra con 5 preguntas con retroalimentación inmediata. El Banco de Recursos incluye un glosario buscable de 25 términos.
+* **Ruta esencial de Canvas:** 6 ejercicios (unas 2 h 40 min) que cubren lo indispensable cuando no hay tiempo para los 39.
 * **Módulo de Agent Skills (Día 3):** Comparación entre prompt, Gem, skill y agente; constructor y validador de `SKILL.md`; tres skills de ejemplo y lista de seguridad.
 * **IA en suites ofimáticas (Día 1):** Usos de Gemini en Google Workspace y Copilot en Microsoft 365 con prompts CRTT+L por tarea.
 * **Estaciones de productividad:** Una por día, más calculadora de tiempo ahorrado, revisión V.E.R.A. y kit de bolsillo imprimible.
@@ -67,7 +69,8 @@ capacitacion-ia/
 │   ├── dia3-module.js              # Agentes y automatización del Día 3
 │   ├── skills-module.js            # Constructor y validador de SKILL.md
 │   ├── productivity-module.js      # Estaciones de productividad y kit CRTT+L
-│   └── projects-hub.js             # Hub de proyectos (lista, kanban, bento)
+│   ├── projects-hub.js             # Hub de proyectos (lista, kanban, bento)
+│   └── learning-module.js          # Objetivos, preguntas de cierre, glosario, ruta esencial y CRTT+L
 ├── assets/
 │   └── images/canvas/              # 13 reconstrucciones del resultado esperado, una por posibilidad
 ├── materiales/                     # Insumos y recursos para la formación

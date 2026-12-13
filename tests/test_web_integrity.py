@@ -35,6 +35,10 @@ def test_prompt_builder_elements_exist():
     assert 'id="p-instruccion"' in html
     assert 'id="p-restricciones"' in html
     assert 'id="p-formato"' in html
+    assert 'id="p-tono"' in html
+    # Orden canónico CRTT+L: Contexto, Rol, Tarea, Tono y Límites.
+    order = [html.index(f'id="{i}"') for i in ("p-contexto", "p-rol", "p-instruccion", "p-tono", "p-restricciones")]
+    assert order == sorted(order), "El constructor debe seguir el orden Contexto, Rol, Tarea, Tono y Límites"
     assert 'id="generated-prompt-output"' in html
 
 def test_css_and_js_files_exist():
@@ -78,7 +82,7 @@ def test_prompt_health_meter_elements_exist():
         "req-c",
         "req-i",
         "req-res",
-        "req-f"
+        "req-t"
     ]
     for hid in health_ids:
         assert f'id="{hid}"' in html, f"El elemento de salud de prompt #{hid} debe existir en el HTML"
@@ -127,3 +131,20 @@ def test_contenido_actualizado_dia2_y_gobernanza():
     for norma in ["Ley 1581 de 2012", "Ley 2502 de 2025", "CONPES 4144", "025 de 2026"]:
         assert norma in html, norma
         assert norma in gobernanza, norma
+
+
+def test_modulo_de_aprendizaje_en_la_pagina():
+    """Objetivos y preguntas de cierre en cada día, glosario y ruta esencial de Canvas."""
+    html = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    import re
+    for day in (1, 2, 3, 4):
+        start = html.index(f'<section class="page-view" id="dia-{day}">')
+        section = html[start:html.index('<section class="page-view"', start + 1)]
+        assert f'data-learning-objectives="{day}"' in section, f"Día {day}: faltan los objetivos"
+        assert f'data-learning-quiz="{day}"' in section, f"Día {day}: faltan las preguntas de cierre"
+        assert section.index("data-learning-objectives") < section.index("data-learning-quiz")
+    assert 'id="learning-glossary-search"' in html and 'id="learning-glossary-results"' in html
+    assert 'id="canvas-essential-route"' in html
+    assert html.index('src="js/canvas-exercises.js"') < html.index('src="js/learning-module.js"') < html.index('src="js/app.js"')
+    app = (BASE_DIR / "js" / "app.js").read_text(encoding="utf-8")
+    assert "initLearningModule();" in app and "composeCrttlPrompt(values)" in app

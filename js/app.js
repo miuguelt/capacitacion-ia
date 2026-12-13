@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMultimodalSimulator();
   initGemStudio();
   initDia3Module();
+  initLearningModule();
   initExpectedResultsToggles();
   const proyectosEl = document.getElementById("proyectos");
   if (proyectosEl && typeof initProjectsHub === "function") {
@@ -235,82 +236,47 @@ function initCopyButtons() {
   });
 }
 
-// 5. Constructor Interactivo de Prompts CRTT+L
+// 5. Constructor Interactivo de Prompts CRTT+L (orden canónico: Contexto, Rol, Tarea, Tono y Límites)
 function initPromptBuilder() {
   const form = document.getElementById("prompt-builder-form");
   const outputText = document.getElementById("generated-prompt-output");
+  if (!form || !outputText || typeof evaluateCrttl !== "function") return;
 
-  if (!form || !outputText) return;
+  const fieldIds = { contexto: "p-contexto", rol: "p-rol", tarea: "p-instruccion", entrega: "p-formato", tono: "p-tono", limites: "p-restricciones" };
+  const pillIds = { contexto: "req-c", rol: "req-r", tarea: "req-i", tono: "req-t", limites: "req-res" };
+  const levelColors = { critico: "#ef4444", avance: "#f59e0b", completo: "var(--color-primary)" };
 
-  function updatePromptHealth(rol, contexto, instruccion, restricciones, formato) {
+  function readValues() {
+    const values = {};
+    Object.entries(fieldIds).forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      values[key] = el ? el.value : "";
+    });
+    return values;
+  }
+
+  function updatePromptHealth(values) {
     const healthScoreEl = document.getElementById("prompt-health-score");
     const healthFillEl = document.getElementById("prompt-health-fill");
     const healthTipEl = document.getElementById("prompt-health-tip");
-
-    const reqR = document.getElementById("req-r");
-    const reqC = document.getElementById("req-c");
-    const reqI = document.getElementById("req-i");
-    const reqRes = document.getElementById("req-res");
-    const reqF = document.getElementById("req-f");
-
     if (!healthScoreEl || !healthFillEl) return;
 
-    const hasR = rol.length > 5 && !rol.startsWith("[");
-    const hasC = contexto.length > 10 && !contexto.startsWith("[");
-    const hasI = instruccion.length > 10 && !instruccion.startsWith("[");
-    const hasRes = restricciones.length > 8 && !restricciones.startsWith("[");
-    const hasF = formato.length > 5 && !formato.startsWith("[");
-
-    if (reqR) reqR.classList.toggle("active", hasR);
-    if (reqC) reqC.classList.toggle("active", hasC);
-    if (reqI) reqI.classList.toggle("active", hasI);
-    if (reqRes) reqRes.classList.toggle("active", hasRes);
-    if (reqF) reqF.classList.toggle("active", hasF);
-
-    const passed = [hasR, hasC, hasI, hasRes, hasF].filter(Boolean).length;
-    const percent = passed * 20;
-
-    healthScoreEl.textContent = `${percent}% Completo`;
-    healthFillEl.style.width = `${percent}%`;
-
-    if (percent < 40) {
-      healthFillEl.style.backgroundColor = "#ef4444";
-      healthScoreEl.style.color = "#ef4444";
-      if (healthTipEl) healthTipEl.textContent = "⚠️ Nivel Crítico: El prompt es ambiguo y provocará respuestas genéricas o alucinadas.";
-    } else if (percent < 80) {
-      healthFillEl.style.backgroundColor = "#f59e0b";
-      healthScoreEl.style.color = "#f59e0b";
-      if (healthTipEl) healthTipEl.textContent = "⚡ Buen avance: Asegúrate de incluir restricciones estrictas y el formato tabular para cerrar ambigüedades.";
-    } else {
-      healthFillEl.style.backgroundColor = "var(--color-primary)";
-      healthScoreEl.style.color = "var(--color-primary)";
-      if (healthTipEl) healthTipEl.textContent = "✓ Estándar Canónico CRTT+L (Contexto, Rol, Tarea, Tono y Límites): Instrucción blindada contra alucinaciones con delimitación de formato inequívoca.";
-    }
+    const result = evaluateCrttl(values);
+    Object.entries(pillIds).forEach(([key, id]) => {
+      const pill = document.getElementById(id);
+      if (pill) pill.classList.toggle("active", result.checks[key]);
+    });
+    healthScoreEl.textContent = `${result.percent}% Completo`;
+    healthFillEl.style.width = `${result.percent}%`;
+    healthFillEl.style.backgroundColor = levelColors[result.level];
+    healthScoreEl.style.color = levelColors[result.level];
+    if (healthTipEl) healthTipEl.textContent = (result.level === "completo" ? "✓ " : "⚠️ ") + result.tip;
   }
 
   function updateGeneratedPrompt() {
-    const rol = document.getElementById("p-rol").value.trim() || "[Definir rol]";
-    const contexto = document.getElementById("p-contexto").value.trim() || "[Definir contexto del problema]";
-    const instruccion = document.getElementById("p-instruccion").value.trim() || "[Definir instrucción directa]";
-    const restricciones = document.getElementById("p-restricciones").value.trim() || "No inventes información ajena al texto.";
-    const formato = document.getElementById("p-formato").value.trim() || "Tabla estructurada y lista de viñetas.";
-
-    const promptFinal = `Actúa como ${rol}.
-
-Contexto:
-${contexto}
-
-Instrucción:
-${instruccion}
-
-Restricciones estrictas:
-- ${restricciones}
-
-Formato de salida:
-- ${formato}`;
-
-    outputText.textContent = promptFinal;
-    updatePromptHealth(rol, contexto, instruccion, restricciones, formato);
+    const values = readValues();
+    outputText.textContent = composeCrttlPrompt(values);
+    updatePromptHealth(values);
   }
 
   form.addEventListener("input", updateGeneratedPrompt);
@@ -3331,3 +3297,59 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   render({});
 });
+
+// ==========================================
+// 15. Aprendizaje: objetivos, preguntas de cierre, glosario y ruta esencial de Canvas
+// ==========================================
+function initLearningModule() {
+  if (typeof LEARNING_DAYS === "undefined") return;
+
+  document.querySelectorAll("[data-learning-objectives]").forEach(el => {
+    el.innerHTML = buildLearningObjectivesHtml(Number(el.getAttribute("data-learning-objectives")));
+  });
+
+  document.querySelectorAll("[data-learning-quiz]").forEach(el => {
+    const day = Number(el.getAttribute("data-learning-quiz"));
+    el.innerHTML = buildLearningQuizHtml(day);
+    const form = el.querySelector("form");
+    const score = form.querySelector("[data-quiz-score]");
+    const feedbacks = form.querySelectorAll("[data-feedback]");
+    const clear = () => {
+      score.textContent = "";
+      feedbacks.forEach(f => { f.textContent = ""; f.className = "learning-quiz-feedback"; });
+    };
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const answers = LEARNING_DAYS[day].quiz.map((_, i) => {
+        const checked = form.querySelector(`input[name="quiz-d${day}-q${i}"]:checked`);
+        return checked ? Number(checked.value) : null;
+      });
+      const result = gradeLearningQuiz(day, answers);
+      result.results.forEach((r, i) => {
+        feedbacks[i].textContent = learningFeedbackText(r);
+        feedbacks[i].className = `learning-quiz-feedback ${r.correct ? "is-correct" : "is-wrong"}`;
+      });
+      score.textContent = `${result.correct} de ${result.total} correctas. ${result.message}`;
+    });
+    form.addEventListener("reset", clear);
+  });
+
+  const search = document.getElementById("learning-glossary-search");
+  const results = document.getElementById("learning-glossary-results");
+  if (search && results) {
+    const render = () => { results.innerHTML = buildLearningGlossaryHtml(filterLearningGlossary(search.value)); };
+    search.addEventListener("input", render);
+    render();
+  }
+
+  const route = document.getElementById("canvas-essential-route");
+  if (route && typeof CANVAS_EXERCISES !== "undefined") {
+    route.innerHTML = buildCanvasEssentialRouteHtml(resolveCanvasEssentialRoute(CANVAS_EXERCISES));
+    route.addEventListener("click", event => {
+      const btn = event.target.closest("[data-essential-mode]");
+      if (btn && typeof window.openCanvasRoute === "function") {
+        window.openCanvasRoute(btn.getAttribute("data-essential-mode"), Number(btn.getAttribute("data-essential-index")));
+      }
+    });
+  }
+}
