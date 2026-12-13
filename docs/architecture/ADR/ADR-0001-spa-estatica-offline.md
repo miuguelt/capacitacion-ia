@@ -10,7 +10,7 @@ La capacitación se dicta en aulas con redes institucionales que bloquean CDN y 
 - HTML, CSS y JavaScript nativos, sin Vite, Webpack ni dependencias de Node.js en tiempo de ejecución.
 - Scripts clásicos cargados en orden en `index.html`; cada módulo publica sus funciones como globales y, en Node.js, mediante `module.exports` para las pruebas.
 - Lógica pura en módulos (`js/*-module.js`); enlace con el DOM en `js/app.js`.
-- Réplicas en `src/` verificadas por `scripts/verify-mirror-sync.py`.
+- Una sola fuente en la raíz (`index.html`, `css/`, `js/`, `assets/`); las antiguas réplicas en `src/` se retiraron.
 
 ## Consecuencias
 - El portal funciona desde `file://` y en cualquier navegador moderno.

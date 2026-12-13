@@ -1,17 +1,17 @@
 # Project: Gemini Canvas Lab Upgrade (12 Modos, Modo Split, CRTT+L)
 
 ## Architecture
-El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA offline-first (`file://`), reactiva y modular, integrada en `index.html` (con réplica exacta en `src/index.html`).
+El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA offline-first (`file://`), reactiva y modular, integrada en `index.html` .
 
 ### Capas del Sistema:
 1. **Capa de Datos y Especificaciones**:
-   - `js/canvas-possibilities.js` (espejos en `src/shared/` y `src/js/`): Catálogo canónico de posibilidades del Canvas con promptParts (CRTT+L), imágenes de referencia, expected criteria (5+), quickActions, followUps y vistas interactivas.
-   - `js/canvas-exercises.js` (espejos en `src/shared/` y `src/js/`): Banco de ejercicios prácticos A, B y C en los 13 modos (39 en total) con prompts CRTT+L autosuficientes que fijan el idioma y el manejo de datos faltantes, pasos nativos de réplica, criterios observables y generadores SVG vectoriales puros.
+   - `js/canvas-possibilities.js`: Catálogo canónico de posibilidades del Canvas con promptParts (CRTT+L), imágenes de referencia, expected criteria (5+), quickActions, followUps y vistas interactivas.
+   - `js/canvas-exercises.js`: Banco de ejercicios prácticos A, B y C en los 13 modos (39 en total) con prompts CRTT+L autosuficientes que fijan el idioma y el manejo de datos faltantes, pasos nativos de réplica, criterios observables y generadores SVG vectoriales puros.
    - `materiales/gemini_canvas/banco_prompts_canvas.json`: Dataset estructurado de posibilidades y ejercicios exportado automáticamente.
 2. **Capa de Interfaz y Experiencia de Usuario**:
-   - `index.html` / `src/index.html`: Botonera de 12 modos `.canvas-tab-bar`, simulador split `.canvas-split-container` con delimitación explícita de **Salida 1: Lienzo Principal** y **Salida 2: Interacción y Refinamiento**, toolbar de calibración reactiva y contenedor de ejercicios.
-   - `css/styles.css` / `src/css/styles.css`: Estilos visuales acordes a `.antigravityrules`, CSS Grid responsivo (1fr / 1.35fr en escritorio, 1fr en móvil), paleta institucional y diseño accesible WAI-ARIA.
-   - `js/app.js` / `src/js/app.js`: Controlador reactivo que vincula pestañas, eventos de clic, carga de posibilidades y conmutación de ejercicios.
+   - `index.html`: Botonera de 13 modos `.canvas-tab-bar`, simulador split `.canvas-split-container` con delimitación explícita de **Salida 1: Lienzo Principal** y **Salida 2: Interacción y Refinamiento**, toolbar de calibración reactiva y contenedor de ejercicios.
+   - `css/styles.css`: Estilos visuales acordes a `.antigravityrules`, CSS Grid responsivo (1fr / 1.35fr en escritorio, 1fr en móvil), paleta institucional y diseño accesible WAI-ARIA.
+   - `js/app.js`: Controlador reactivo que vincula pestañas, eventos de clic, carga de posibilidades y conmutación de ejercicios.
 3. **Capa de Verificación y Pruebas Automatizadas**:
    - `tests/canvas-possibilities.test.cjs` y `tests/canvas-exercises.test.cjs`: Suites Node.js con compuertas de cobertura estricta del 100 % en funciones, líneas y ramas.
    - `tests/test_canvas_exercises.py` y `tests/test_canvas_module.py`: Suites Pytest que validan DOM, réplicas duales, banco JSON, imágenes e invariantes léxicas.
@@ -19,6 +19,8 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
 ---
 
 ## Feature Inventory
+> Registro histórico de la iteración de 12 modos. Estado actual: 13 modos, 39 ejercicios y una sola fuente en la raíz (sin réplicas en `src/`).
+
 | # | Feature | Description | Milestone | Source |
 |---|---------|-------------|-----------|--------|
 | F1 | Modo 11: Visión Multimodal en posibilidades | Definición canónica de `multimodal-vision` en `canvas-possibilities.js` con prompt CRTT+L, formulario reactivo HTML5 con validación de correo institucional y medidor de contraseña | M1 | ORIGINAL_REQUEST §R2 |
@@ -28,7 +30,7 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
 | F5 | Erradicación de funciones no nativas en ejercicios | Reemplazar "Crear → Infografía", "Crear → Cuestionario" y "Crear → Resumen en audio" en ejercicios doc-a, doc-b, rubric-b y report-a por acciones nativas de Gemini Canvas | M1 | ORIGINAL_REQUEST §R4 |
 | F6 | Generación de activo gráfico Modo 12 | Imagen `canvas_gem_studio.jpg` (> 50 KB) en `assets/images/canvas/` y espejo en `src/` | M1 | ORIGINAL_REQUEST §R2 |
 | F7 | Sincronización de dataset banco_prompts_canvas.json | Exportar las 12 posibilidades y 24 ejercicios mediante `scripts/export_canvas_possibilities.cjs` | M1 | ORIGINAL_REQUEST §R2 |
-| F8 | Sincronización de réplicas en src/ para datos | Garantizar que `src/shared/` y `src/js/` tengan copias idénticas de `canvas-possibilities.js` y `canvas-exercises.js` | M1 | test_src_mirrors_are_exact |
+| F8 | ~~Sincronización de réplicas en src/~~ | Retirado: el portal tiene una sola fuente en la raíz; las réplicas en `src/` se eliminaron | M1 | — |
 | F9 | Botonera de 12 Modos en index.html | Incorporar botones `<button class="canvas-tab" data-possibility="multimodal-vision">` y `data-possibility="gem-studio"` en `index.html` y `src/index.html` | M2 | ORIGINAL_REQUEST §R2 |
 | F10 | Visualización en Modo Split de 2 salidas | Delimitar y rotular semánticamente en `.canvas-split-container`: Salida 1 (Lienzo Principal) y Salida 2 (Interacción y Refinamiento) con controles contextuales | M2 | ORIGINAL_REQUEST §R3 |
 | F11 | Estilos responsivos y accesibilidad CSS | Adaptación de la botonera de 12 modos y tarjetas del Modo Split en `css/styles.css` y `src/css/styles.css` | M2 | ORIGINAL_REQUEST §R3, §R5 |
@@ -53,7 +55,7 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
 ## Interface Contracts
 
 ### 1. `CANVAS_POSSIBILITIES` ↔ `js/app.js` & `index.html`
-- Claves canónicas del objeto (12 en total):
+- Claves canónicas del objeto (13 en total):
   1. `"doc-editorial"`
   2. `"code-prototyping"`
   3. `"data-matrix"`
@@ -66,6 +68,7 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
   10. `"executive-report"`
   11. `"multimodal-vision"`
   12. `"gem-studio"`
+  13. `"interactive-apps"`
 - Cada modo debe tener:
   - `promptParts.instruction`: debe iniciar con `"En Canvas, "`
   - `promptParts.data.trim().length >= 250`
@@ -74,7 +77,7 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
   - `image`: ruta a archivo existente con tamaño > 50 KB.
 
 ### 2. `CANVAS_EXERCISES` ↔ `js/app.js` & `tests/`
-- Exactamente 2 ejercicios por cada uno de los 12 modos (24 ejercicios en total).
+- Exactamente 3 ejercicios (A, B y C) por cada uno de los 13 modos (39 ejercicios en total).
 - Cada ejercicio debe tener:
   - `promptParts.data.trim().length >= 150`
   - `steps.length >= 4`
@@ -92,19 +95,12 @@ El módulo de Gemini Canvas Lab (`#gemini-canvas`) es una aplicación web SPA of
 ---
 
 ## Code Layout
-- `js/canvas-possibilities.js`: Definición de los 12 modos principales.
-- `js/canvas-exercises.js`: Definición de los 24 ejercicios A y B.
-- `src/shared/canvas-possibilities.js`: Réplica espejo exacta de possibilities.
-- `src/js/canvas-possibilities.js`: Réplica espejo exacta de possibilities.
-- `src/shared/canvas-exercises.js`: Réplica espejo exacta de exercises.
-- `src/js/canvas-exercises.js`: Réplica espejo exacta de exercises.
+- `js/canvas-possibilities.js`: Definición de los 13 modos principales.
+- `js/canvas-exercises.js`: Definición de los 39 ejercicios A, B y C.
 - `materiales/gemini_canvas/banco_prompts_canvas.json`: Dataset JSON compilado de posibilidades y ejercicios.
-- `index.html`: Estructura HTML con botonera de 12 pestañas y Modo Split de 2 salidas.
-- `src/index.html`: Réplica espejo exacta de `index.html`.
+- `index.html`: Estructura HTML con botonera de 13 pestañas y Modo Split de 2 salidas.
 - `css/styles.css`: Estilos visuales del módulo Canvas y contenedor Split.
-- `src/css/styles.css`: Réplica espejo exacta de `css/styles.css`.
 - `assets/images/canvas/`: Activos gráficos (incluyendo `canvas_gem_studio.jpg`).
-- `src/assets/images/canvas/`: Réplica espejo exacta de imágenes.
 - `tests/test_canvas_exercises.py`: Pruebas de ejercicios en Pytest.
 - `tests/test_canvas_module.py`: Pruebas de integración del módulo en Pytest.
 - `tests/canvas-exercises.test.cjs`: Pruebas unitarias de ejercicios en Node.js.

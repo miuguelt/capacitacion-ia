@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 BANK = BASE_DIR / "materiales" / "gemini_canvas" / "banco_prompts_canvas.json"
-OUTPUT_DIRS = [BASE_DIR / "assets" / "images" / "canvas", BASE_DIR / "src" / "assets" / "images" / "canvas"]
+OUTPUT_DIRS = [BASE_DIR / "assets" / "images" / "canvas"]
 
 WIDTH, MIN_HEIGHT = 1376, 768
 LEFT_W = 380

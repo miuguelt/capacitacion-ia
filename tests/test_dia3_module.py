@@ -1,7 +1,7 @@
 """
 Pruebas de integración del módulo interactivo del Día 3 (Agentes, Código & APIs):
 marcado de arquitectura, ejemplos con vista previa en vivo, laboratorio de seguridad
-determinista (sin setTimeout), 6 ejercicios CRTT+L, carga de scripts y réplica src/.
+determinista (sin setTimeout), 6 ejercicios CRTT+L, carga de scripts.
 """
 
 import json
@@ -128,8 +128,3 @@ def test_dia3_examples_and_exercises_structure():
             assert "<svg" in ex["previewSvg"]
             assert len(ex["expected"]) >= 4
 
-
-def test_dia3_src_mirror_matches():
-    assert (BASE_DIR / "js" / "dia3-module.js").read_text(encoding="utf-8") == (
-        BASE_DIR / "src" / "shared" / "dia3-module.js"
-    ).read_text(encoding="utf-8")

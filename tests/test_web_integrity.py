@@ -85,17 +85,27 @@ def test_prompt_health_meter_elements_exist():
         
     assert "updatePromptHealth" in js_text, "app.js debe calcular en caliente la salud del prompt"
 
-def test_dual_mirror_architecture_integrity():
-    """Asegura sincronización entre la raíz y la estructura src/."""
-    assert (BASE_DIR / "src" / "index.html").exists()
-    assert (BASE_DIR / "src" / "styles" / "styles.css").exists()
-    assert (BASE_DIR / "src" / "shared" / "app.js").exists()
-    
-    root_js = (BASE_DIR / "js" / "app.js").read_text(encoding="utf-8")
-    src_js = (BASE_DIR / "src" / "shared" / "app.js").read_text(encoding="utf-8")
-    assert root_js == src_js, "src/shared/app.js debe ser una réplica exacta de js/app.js"
-    
-    root_css = (BASE_DIR / "css" / "styles.css").read_text(encoding="utf-8")
-    src_css = (BASE_DIR / "src" / "styles" / "styles.css").read_text(encoding="utf-8")
-    assert root_css == src_css, "src/styles/styles.css debe ser una réplica exacta de css/styles.css"
 
+def test_readme_counts_match_canvas_data():
+    """El README debe declarar las cifras reales del banco de Canvas para no desfasarse."""
+    import json, shutil, subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node.js no está disponible")
+    script = (
+        "const p=require(process.argv[1]).CANVAS_POSSIBILITIES;"
+        "const e=require(process.argv[2]).CANVAS_EXERCISES;"
+        "process.stdout.write(JSON.stringify({p:Object.keys(p).length,"
+        "e:Object.values(e).reduce((a,v)=>a+v.length,0)}));"
+    )
+    out = subprocess.run(
+        [node, "-e", script, str(BASE_DIR / "js" / "canvas-possibilities.js"), str(BASE_DIR / "js" / "canvas-exercises.js")],
+        capture_output=True, text=True, encoding="utf-8", check=True,
+    )
+    counts = json.loads(out.stdout)
+    readme = (BASE_DIR / "README.md").read_text(encoding="utf-8")
+    assert f"{counts['p']} posibilidades, {counts['e']} ejercicios" in readme, counts
+    images = len(list((BASE_DIR / "assets" / "images" / "canvas").glob("*.jpg")))
+    assert f"{images} reconstrucciones" in readme, images
+    assert not (BASE_DIR / "src").exists(), "El portal tiene una sola fuente: no deben volver las réplicas en src/"

@@ -61,8 +61,3 @@ def test_manifiesto_y_registro():
     registry = (BASE_DIR / "deliverables.registry.json").read_text(encoding="utf-8")
     assert "SKILL.md" in registry
 
-
-def test_espejos_del_modulo_de_skills():
-    source = (BASE_DIR / "js" / "skills-module.js").read_bytes()
-    for mirror in ["src/js/skills-module.js", "src/shared/skills-module.js"]:
-        assert (BASE_DIR / mirror).read_bytes() == source, mirror

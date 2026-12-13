@@ -230,8 +230,6 @@ def create_gem_studio_image(out_path):
     print(f"Generated Gem Studio image at {out_path} ({os.path.getsize(out_path)} bytes)")
 
 if __name__ == "__main__":
-    for path in ("assets/images/canvas/canvas_multimodal_sketch.jpg", "src/assets/images/canvas/canvas_multimodal_sketch.jpg"):
-        create_multimodal_image(path)
-    for path in ("assets/images/canvas/canvas_gem_studio.jpg", "src/assets/images/canvas/canvas_gem_studio.jpg"):
-        create_gem_studio_image(path)
+    create_multimodal_image("assets/images/canvas/canvas_multimodal_sketch.jpg")
+    create_gem_studio_image("assets/images/canvas/canvas_gem_studio.jpg")
 

@@ -1,6 +1,6 @@
 """
 Integridad del módulo de productividad: estaciones en cada día, herramientas,
-materiales descargables, carga del script, gobernanza y espejos src/.
+materiales descargables, carga del script, gobernanza.
 """
 
 import json
@@ -78,8 +78,3 @@ def test_gem_studio_responde_sin_retardo_simulado():
     assert not re.search(r"setTimeout\(\(\) => \{\s*const reply = generateAssistantResponse", app)
     assert "appendAssistantMessage(generateAssistantResponse(text));" in app
 
-
-def test_espejos_del_modulo_identicos():
-    source = (BASE_DIR / "js" / "productivity-module.js").read_bytes()
-    for mirror in ["src/js/productivity-module.js", "src/shared/productivity-module.js"]:
-        assert (BASE_DIR / mirror).read_bytes() == source, mirror

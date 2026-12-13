@@ -1,5 +1,7 @@
 # E2E Test Suite Ready
 
+> Documento histórico. Las réplicas en `src/` y sus pruebas de paridad se retiraron; el portal tiene una sola fuente en la raíz.
+
 ## Test Runner
 - **Node.js Suite (Coverage 100 % Obligatorio en Funciones, Líneas y Ramas)**:
   `node --test --experimental-test-coverage --test-coverage-include="js/canvas-exercises.js" --test-coverage-include="js/canvas-possibilities.js" --test-coverage-include="js/dia3-module.js" --test-coverage-include="js/canvas-nav.js" --test-coverage-include="js/canvas-coverage.js" --test-coverage-include="js/canvas-subnav.js" --test-coverage-include="js/canvas-column-dnd.js" --test-coverage-include="js/projects-hub.js" --test-coverage-functions=100 --test-coverage-lines=100 --test-coverage-branches=100 tests/canvas-exercises.test.cjs tests/canvas-possibilities.test.cjs tests/dia3-module.test.cjs tests/canvas-nav.test.cjs tests/canvas-coverage.test.cjs tests/canvas-subnav.test.cjs tests/canvas-column-dnd.test.cjs tests/projects-hub.test.cjs`

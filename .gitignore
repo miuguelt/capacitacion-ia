@@ -110,3 +110,7 @@ text-layout-*.json
 # --- end DevBrain repo hygiene ---
 /tests/__pycache__
 /materiales/dia3_agentes_web/__pycache__
+
+# Cobertura local de pytest
+.coverage
+.coverage.*

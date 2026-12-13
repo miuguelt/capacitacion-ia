@@ -1,6 +1,6 @@
 """
 Pruebas de integración de los ejercicios prácticos de Gemini Canvas Lab:
-módulo en la página, carga del script, sincronía con el banco JSON y réplicas src/.
+módulo en la página, carga del script, sincronía con el banco JSON.
 """
 
 import json
@@ -106,35 +106,6 @@ def test_guide_lists_all_exercises():
             assert ex["title"] in guide, f"La guía debe incluir «{ex['title']}»"
 
 
-def test_src_mirrors_are_exact():
-    pairs = [
-        ("index.html", "src/index.html"),
-        ("css/styles.css", "src/css/styles.css"),
-        ("css/styles.css", "src/styles/styles.css"),
-        ("devbrain-prose.css", "src/devbrain-prose.css"),
-        ("devbrain-prose.js", "src/devbrain-prose.js"),
-        ("js/app.js", "src/js/app.js"),
-        ("js/app.js", "src/shared/app.js"),
-        ("js/projects-hub.js", "src/js/projects-hub.js"),
-        ("js/projects-hub.js", "src/shared/projects-hub.js"),
-        ("js/canvas-exercises.js", "src/js/canvas-exercises.js"),
-        ("js/canvas-exercises.js", "src/shared/canvas-exercises.js"),
-        ("js/canvas-possibilities.js", "src/js/canvas-possibilities.js"),
-        ("js/canvas-possibilities.js", "src/shared/canvas-possibilities.js"),
-        ("js/canvas-nav.js", "src/js/canvas-nav.js"),
-        ("js/canvas-nav.js", "src/shared/canvas-nav.js"),
-        ("js/canvas-coverage.js", "src/js/canvas-coverage.js"),
-        ("js/canvas-coverage.js", "src/shared/canvas-coverage.js"),
-        ("js/canvas-subnav.js", "src/js/canvas-subnav.js"),
-        ("js/canvas-subnav.js", "src/shared/canvas-subnav.js"),
-        ("js/canvas-column-dnd.js", "src/js/canvas-column-dnd.js"),
-        ("js/canvas-column-dnd.js", "src/shared/canvas-column-dnd.js"),
-        ("js/dia3-module.js", "src/js/dia3-module.js"),
-        ("js/dia3-module.js", "src/shared/dia3-module.js"),
-    ]
-    assert len(pairs) == 23, "Deben existir exactamente 23 pares espejo"
-    for root, mirror in pairs:
-        assert (BASE_DIR / root).read_text(encoding="utf-8") == (BASE_DIR / mirror).read_text(encoding="utf-8"), f"{mirror} debe replicar {root}"
 
 
 def test_canvas_module_follows_crttl_prompt_canon():

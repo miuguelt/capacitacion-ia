@@ -156,26 +156,17 @@ def test_simulator_prompts_are_verifiable_in_json():
         assert p["imageCaption"].startswith("Reconstrucción del resultado esperado")
 
 
-def test_simulator_scripts_load_in_order_and_are_mirrored():
-    for index_file in (BASE_DIR / "index.html", BASE_DIR / "src" / "index.html"):
+def test_simulator_scripts_load_in_order():
+    for index_file in (BASE_DIR / "index.html",):
         html = index_file.read_text(encoding="utf-8")
         order = [html.index(f'src="js/{name}.js"') for name in ("canvas-exercises", "canvas-possibilities", "app")]
         assert order == sorted(order), f"{index_file}: canvas-possibilities.js debe cargarse entre canvas-exercises.js y app.js"
         assert 'id="sim-followups"' in html
-    root = (BASE_DIR / "js" / "canvas-possibilities.js").read_text(encoding="utf-8")
-    mirror = (BASE_DIR / "src" / "shared" / "canvas-possibilities.js").read_text(encoding="utf-8")
-    assert root == mirror, "src/shared/canvas-possibilities.js debe ser una réplica exacta"
-    for name in ("canvas_documento", "canvas_codigo", "canvas_matriz", "canvas_diagrama", "canvas_ui_ux",
-                 "canvas_inline", "canvas_algoritmo", "canvas_rubrica", "canvas_sql", "canvas_informe",
-                 "canvas_multimodal_sketch", "canvas_gem_studio"):
-        a = BASE_DIR / "assets" / "images" / "canvas" / f"{name}.jpg"
-        b = BASE_DIR / "src" / "assets" / "images" / "canvas" / f"{name}.jpg"
-        assert a.read_bytes() == b.read_bytes(), f"{name}.jpg debe ser igual en assets/ y src/assets/"
 
 
 def test_canvas_split_mode_outputs():
-    """Comprueba la visualización de 2 salidas en Modo Split en index.html y src/index.html."""
-    for file_path in (BASE_DIR / "index.html", BASE_DIR / "src" / "index.html"):
+    """Comprueba la visualización de 2 salidas en Modo Split en index.html."""
+    for file_path in (BASE_DIR / "index.html",):
         html = file_path.read_text(encoding="utf-8")
         assert 'id="canvas-output-primary"' in html, f"{file_path.name}: falta #canvas-output-primary"
         assert 'id="canvas-output-refinement"' in html, f"{file_path.name}: falta #canvas-output-refinement"
@@ -257,9 +248,8 @@ def test_gem_studio_elements():
 def test_prompts_address_gemini_inside_canvas_not_the_learner():
     """«Abre un Canvas» parecía un paso del aprendiz; activar Canvas se explica fuera del prompt."""
     surfaces = [
-        "index.html", "src/index.html",
+        "index.html",
         "js/app.js", "js/canvas-exercises.js", "js/canvas-possibilities.js", "js/dia3-module.js",
-        "src/shared/app.js", "src/shared/canvas-exercises.js", "src/shared/canvas-possibilities.js", "src/shared/dia3-module.js",
         "materiales/gemini_canvas/guia_gemini_canvas_todas_las_posibilidades.md",
         "materiales/gemini_canvas/banco_prompts_canvas.json",
     ]
